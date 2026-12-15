@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pretty Queen | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Pretty <span>Queen</span></h2>
+    <p class="admin-label">ADMIN PANEL</p>
+
+    <a href="index.html">🌸 View Website</a>
+    <a href="#dashboard" class="active">📊 Dashboard</a>
+    <a href="#appointments">📅 Appointments</a>
+
+    <button id="logoutBtn">↪ Logout</button>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to Pretty Queen Admin Panel</p>
+        </div>
+        <div class="admin-profile">
+            <span>👩‍💼</span>
+            <strong>Administrator</strong>
+        </div>
+    </header>
+
+    <section class="stats" id="dashboard">
+
+        <div class="stat-card">
+            <p>Total Appointments</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Confirmed</p>
+            <h2 id="confirmedCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Cancelled</p>
+            <h2 id="cancelledCount">0</h2>
+        </div>
+
+    </section>
+
+    <section class="appointments-section" id="appointments">
+
+        <div class="section-header">
+            <div>
+                <h2>Appointment Management</h2>
+                <p>Manage customer booking requests</p>
+            </div>
+
+            <button class="refresh-btn" id="refreshBtn">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <p id="adminMessage" role="status"></p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Contact</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="appointmentTable">
+                    <tr>
+                        <td colspan="9">Loading appointments...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Pretty Queen Beauty Parlour
+    </footer>
+
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
