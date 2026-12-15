@@ -16,7 +16,8 @@
     --gold: #D6AD75;
     --border: #EBD9D5;
     --shadow: 0 10px 35px rgba(64, 38, 51, 0.10);
-    --transition: all 0.3s ease;
+    --deep-shadow: 0 20px 50px rgba(64, 38, 51, 0.16);
+    --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -38,34 +39,14 @@ body {
     overflow-x: hidden;
 }
 
-/* Fixed background */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background: url("https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=2000&q=85")
-        center center / cover no-repeat;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: rgba(255, 248, 242, 0.91);
-    pointer-events: none;
-}
-
 img {
-    display: block;
     max-width: 100%;
+    display: block;
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
 button,
@@ -77,16 +58,47 @@ textarea {
 
 section {
     position: relative;
-    padding: 85px 7%;
+    padding: 90px 7%;
     scroll-margin-top: 80px;
 }
 
-.section {
-    position: relative;
+/* =========================================
+   2. ANIMATED FIXED BACKGROUND
+========================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        url("https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=2000&q=85")
+        center center / cover no-repeat;
+    transform: scale(1.04);
+    animation: backgroundBreath 25s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(255, 248, 242, 0.91);
+    pointer-events: none;
+}
+
+@keyframes backgroundBreath {
+    from {
+        transform: scale(1.04);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
 }
 
 /* =========================================
-   2. HEADER & NAVIGATION
+   3. HEADER ANIMATION
 ========================================= */
 
 .site-header {
@@ -94,10 +106,23 @@ section {
     top: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(255, 248, 242, 0.97);
-    backdrop-filter: blur(15px);
+    background: rgba(255, 248, 242, 0.96);
+    backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
     box-shadow: 0 4px 20px rgba(64, 38, 51, 0.05);
+    animation: headerDrop 0.8s ease both;
+}
+
+@keyframes headerDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .navbar {
@@ -115,6 +140,11 @@ section {
     font-weight: 700;
     color: var(--pink);
     white-space: nowrap;
+    transition: var(--transition);
+}
+
+.logo:hover {
+    transform: scale(1.05);
 }
 
 .logo span,
@@ -136,22 +166,24 @@ section {
     transition: var(--transition);
 }
 
-.nav-links a::after {
+.nav-links a::before {
     content: "";
     position: absolute;
-    left: 0;
-    bottom: -7px;
-    height: 2px;
+    left: 50%;
+    bottom: -9px;
     width: 0;
+    height: 2px;
     background: var(--gold);
-    transition: var(--transition);
+    transform: translateX(-50%);
+    transition: width 0.35s ease;
 }
 
 .nav-links a:hover {
     color: var(--pink);
+    transform: translateY(-2px);
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::before {
     width: 100%;
 }
 
@@ -161,12 +193,16 @@ section {
     background: transparent;
     color: var(--pink);
     font-size: 28px;
-    padding: 5px;
     cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+    transform: rotate(90deg);
 }
 
 /* =========================================
-   3. BUTTONS
+   4. BUTTON ANIMATIONS
 ========================================= */
 
 .btn {
@@ -174,7 +210,7 @@ section {
     align-items: center;
     justify-content: center;
     gap: 9px;
-    padding: 13px 28px;
+    padding: 14px 29px;
     border: 2px solid var(--pink);
     border-radius: 50px;
     background: var(--pink);
@@ -183,13 +219,37 @@ section {
     font-weight: 700;
     transition: var(--transition);
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.28),
+        transparent
+    );
+    transition: left 0.65s ease;
+    z-index: -1;
+}
+
+.btn:hover::before {
+    left: 120%;
 }
 
 .btn:hover {
     background: var(--pink-dark);
     border-color: var(--pink-dark);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(158, 69, 101, 0.22);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(158, 69, 101, 0.25);
 }
 
 .btn span {
@@ -197,11 +257,15 @@ section {
 }
 
 .btn:hover span {
-    transform: translateX(4px);
+    transform: translateX(6px);
+}
+
+.btn:active {
+    transform: scale(0.97);
 }
 
 /* =========================================
-   4. HERO SECTION
+   5. HERO SECTION
 ========================================= */
 
 .hero {
@@ -222,11 +286,22 @@ section {
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(45, 23, 34, 0.84),
-        rgba(64, 38, 51, 0.48),
-        rgba(64, 38, 51, 0.10)
+        rgba(45, 23, 34, 0.86),
+        rgba(64, 38, 51, 0.50),
+        rgba(64, 38, 51, 0.12)
     );
     z-index: 0;
+    animation: overlayAppear 1.5s ease both;
+}
+
+@keyframes overlayAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .hero-content {
@@ -241,6 +316,7 @@ section {
     font-weight: 700;
     letter-spacing: 3px;
     margin-bottom: 20px;
+    animation: slideUp 0.8s 0.2s both;
 }
 
 .hero h1 {
@@ -249,10 +325,23 @@ section {
     line-height: 1.15;
     color: var(--white);
     margin-bottom: 22px;
+    animation: slideUp 0.9s 0.35s both;
 }
 
 .hero h1 span {
     color: #F1CB9B;
+    display: inline-block;
+    animation: goldGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes goldGlow {
+    from {
+        text-shadow: 0 0 0 rgba(241, 203, 155, 0);
+    }
+
+    to {
+        text-shadow: 0 0 22px rgba(241, 203, 155, 0.45);
+    }
 }
 
 .hero-content > p:not(.subtitle) {
@@ -260,15 +349,17 @@ section {
     color: rgba(255, 255, 255, 0.92);
     font-size: 17px;
     margin-bottom: 30px;
+    animation: slideUp 1s 0.5s both;
 }
 
-.hero .btn {
+.hero-content .btn {
     background: var(--gold);
     border-color: var(--gold);
     color: var(--dark);
+    animation: slideUp 1s 0.65s both;
 }
 
-.hero .btn:hover {
+.hero-content .btn:hover {
     background: var(--white);
     border-color: var(--white);
 }
@@ -278,10 +369,12 @@ section {
     color: rgba(255, 255, 255, 0.9);
     font-size: 13px;
     letter-spacing: 1px;
+    animation: slideUp 1s 0.8s both;
 }
 
 .hero-note span {
     color: var(--gold);
+    animation: starTwinkle 2s ease-in-out infinite;
 }
 
 .hero-decoration {
@@ -293,16 +386,51 @@ section {
     font-size: clamp(100px, 17vw, 220px);
     font-weight: 700;
     pointer-events: none;
+    animation: floatPQ 6s ease-in-out infinite;
+}
+
+@keyframes floatPQ {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(3deg);
+    }
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale(1.3);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* =========================================
-   5. SECTION HEADINGS
+   6. SECTION HEADINGS
 ========================================= */
 
 .section-heading {
     text-align: center;
     max-width: 750px;
-    margin: 0 auto 45px;
+    margin: 0 auto 48px;
 }
 
 .eyebrow {
@@ -329,7 +457,7 @@ section {
 }
 
 /* =========================================
-   6. ABOUT SECTION
+   7. ABOUT SECTION
 ========================================= */
 
 .about {
@@ -347,6 +475,8 @@ section {
 
 .about-image {
     position: relative;
+    overflow: hidden;
+    border-radius: 18px;
 }
 
 .about-image img {
@@ -355,6 +485,11 @@ section {
     object-fit: cover;
     border-radius: 18px;
     box-shadow: var(--shadow);
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.about-image:hover img {
+    transform: scale(1.07);
 }
 
 .image-caption {
@@ -368,6 +503,17 @@ section {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
+    animation: captionFloat 4s ease-in-out infinite;
+}
+
+@keyframes captionFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
 }
 
 .about-content h2 span {
@@ -389,6 +535,12 @@ section {
     font-weight: 700;
     border-bottom: 1px solid var(--gold);
     padding-bottom: 5px;
+    transition: var(--transition);
+}
+
+.text-link:hover {
+    color: var(--pink-dark);
+    letter-spacing: 0.5px;
 }
 
 .text-link span {
@@ -396,11 +548,11 @@ section {
 }
 
 .text-link:hover span {
-    transform: translateX(5px);
+    transform: translateX(6px);
 }
 
 /* =========================================
-   7. SERVICES SECTION
+   8. SERVICES SECTION
 ========================================= */
 
 .services {
@@ -421,12 +573,12 @@ section {
     border: 1px solid var(--border);
     border-radius: 17px;
     box-shadow: 0 5px 20px rgba(64, 38, 51, 0.05);
-    transition: var(--transition);
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
 }
 
 .service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow);
+    transform: translateY(-12px);
+    box-shadow: var(--deep-shadow);
 }
 
 .service-image {
@@ -439,11 +591,11 @@ section {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .service-card:hover .service-image img {
-    transform: scale(1.08);
+    transform: scale(1.12) rotate(1deg);
 }
 
 .service-number {
@@ -457,6 +609,13 @@ section {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.service-card:hover .service-number {
+    background: var(--pink);
+    color: white;
+    transform: translateY(-3px);
 }
 
 .service-info {
@@ -468,6 +627,11 @@ section {
     font-size: 23px;
     color: var(--dark);
     margin-bottom: 9px;
+    transition: color 0.3s ease;
+}
+
+.service-card:hover .service-info h3 {
+    color: var(--pink);
 }
 
 .service-info p {
@@ -484,6 +648,12 @@ section {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.5px;
+    transition: var(--transition);
+}
+
+.service-book:hover {
+    color: var(--pink-dark);
+    letter-spacing: 1px;
 }
 
 .service-book span {
@@ -491,16 +661,16 @@ section {
 }
 
 .service-book:hover span {
-    transform: translateX(5px);
+    transform: translateX(6px);
 }
 
 /* =========================================
-   8. BOOKING SECTION
+   9. BOOKING SECTION
 ========================================= */
 
 .booking {
     background: rgba(255, 248, 242, 0.94);
-    padding: 75px 7%;
+    padding: 80px 7%;
 }
 
 .booking-form {
@@ -511,6 +681,12 @@ section {
     border: 1px solid var(--border);
     border-radius: 18px;
     box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.booking-form:hover {
+    box-shadow: var(--deep-shadow);
+    transform: translateY(-4px);
 }
 
 .form-grid {
@@ -543,7 +719,7 @@ section {
     color: var(--dark);
     font-size: 14px;
     outline: none;
-    transition: var(--transition);
+    transition: border 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .form-group input,
@@ -560,7 +736,8 @@ section {
 .form-group select:focus,
 .form-group textarea:focus {
     border-color: var(--pink);
-    box-shadow: 0 0 0 3px rgba(158, 69, 101, 0.10);
+    box-shadow: 0 0 0 4px rgba(158, 69, 101, 0.10);
+    transform: translateY(-2px);
 }
 
 .booking-form .submit-btn {
@@ -582,7 +759,7 @@ section {
 }
 
 /* =========================================
-   9. CONTACT SECTION
+   10. CONTACT SECTION
 ========================================= */
 
 .contact {
@@ -605,16 +782,34 @@ section {
     border-radius: 17px;
     box-shadow: var(--shadow);
     transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--gold));
+    transition: left 0.5s ease;
+}
+
+.contact-item:hover::before {
+    left: 0;
 }
 
 .contact-item:hover {
-    transform: translateY(-6px);
+    transform: translateY(-9px);
+    box-shadow: var(--deep-shadow);
 }
 
 .contact-icon {
     display: inline-flex;
-    width: 55px;
-    height: 55px;
+    width: 58px;
+    height: 58px;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
@@ -622,6 +817,13 @@ section {
     color: var(--pink);
     font-size: 28px;
     margin-bottom: 15px;
+    transition: var(--transition);
+}
+
+.contact-item:hover .contact-icon {
+    transform: rotate(12deg) scale(1.1);
+    background: var(--pink);
+    color: white;
 }
 
 .contact-item h3 {
@@ -637,7 +839,7 @@ section {
 }
 
 /* =========================================
-   10. FOOTER
+   11. FOOTER
 ========================================= */
 
 .site-footer {
@@ -654,6 +856,11 @@ section {
     font-weight: 700;
     color: var(--white);
     margin-bottom: 8px;
+    transition: var(--transition);
+}
+
+.footer-logo:hover {
+    transform: scale(1.05);
 }
 
 .site-footer > p {
@@ -667,10 +874,12 @@ section {
     color: var(--gold);
     font-size: 13px;
     font-weight: 600;
+    transition: var(--transition);
 }
 
 .admin-link:hover {
     color: var(--white);
+    transform: translateY(-2px);
 }
 
 .copyright {
@@ -681,7 +890,7 @@ section {
 }
 
 /* =========================================
-   11. WHATSAPP FLOATING BUTTON
+   12. WHATSAPP ANIMATION
 ========================================= */
 
 .whatsapp-float {
@@ -699,10 +908,12 @@ section {
     color: white;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.20);
     transition: var(--transition);
+    animation: whatsappPulse 2.5s infinite;
 }
 
 .whatsapp-float:hover {
-    transform: scale(1.1);
+    transform: scale(1.13);
+    animation-play-state: paused;
 }
 
 .whatsapp-float svg {
@@ -710,14 +921,33 @@ section {
     height: 32px;
 }
 
+@keyframes whatsappPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45),
+                    0 5px 20px rgba(0, 0, 0, 0.20);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0),
+                    0 5px 20px rgba(0, 0, 0, 0.20);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0),
+                    0 5px 20px rgba(0, 0, 0, 0.20);
+    }
+}
+
 /* =========================================
-   12. SCROLL ANIMATIONS
+   13. SCROLL REVEAL ANIMATIONS
 ========================================= */
 
 .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(45px);
+    transition:
+        opacity 0.85s ease,
+        transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .reveal.visible {
@@ -725,54 +955,39 @@ section {
     transform: translateY(0);
 }
 
-/* Hero should appear immediately */
+/* Staggered service card entrance */
+
+.service-card.reveal:nth-child(3n + 1) {
+    transition-delay: 0.05s;
+}
+
+.service-card.reveal:nth-child(3n + 2) {
+    transition-delay: 0.17s;
+}
+
+.service-card.reveal:nth-child(3n + 3) {
+    transition-delay: 0.29s;
+}
+
+/* Heading entrance */
+
+.section-heading.reveal {
+    transform: translateY(30px);
+}
+
+.section-heading.reveal.visible {
+    transform: translateY(0);
+}
+
+/* Hero remains visible */
 
 .hero-content.reveal {
-    animation: heroEntrance 0.9s ease forwards;
-}
-
-@keyframes heroEntrance {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    opacity: 1;
+    transform: none;
 }
 
 /* =========================================
-   13. TABLET RESPONSIVE
-========================================= */
-
-@media (max-width: 950px) {
-
-    section {
-        padding: 70px 5%;
-    }
-
-    .navbar {
-        padding: 12px 5%;
-    }
-
-    .nav-links {
-        gap: 18px;
-    }
-
-    .about-layout {
-        gap: 30px;
-    }
-
-    .service-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-/* =========================================
-   14. MOBILE NAVIGATION
+   14. MOBILE NAVIGATION ANIMATION
 ========================================= */
 
 @media (max-width: 768px) {
@@ -799,42 +1014,71 @@ section {
         left: 0;
         right: 0;
         width: 100%;
-        display: none;
+        display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: 10px 5% 20px;
+        padding: 0 5%;
         background: var(--cream);
         border-top: 1px solid var(--border);
         box-shadow: 0 12px 20px rgba(64, 38, 51, 0.10);
         z-index: 1001;
+
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        visibility: hidden;
+
+        transition:
+            max-height 0.45s ease,
+            opacity 0.3s ease,
+            padding 0.3s ease,
+            visibility 0.3s ease;
     }
 
     .nav-links.show {
-        display: flex;
-        animation: menuSlide 0.3s ease;
+        max-height: 400px;
+        opacity: 1;
+        visibility: visible;
+        padding: 10px 5% 20px;
     }
 
     .nav-links a {
         display: block;
         padding: 13px 5px;
         border-bottom: 1px solid var(--border);
+        transform: translateY(-8px);
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .nav-links a::after {
+    .nav-links.show a {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .nav-links a:nth-child(1) {
+        transition-delay: 0.05s;
+    }
+
+    .nav-links a:nth-child(2) {
+        transition-delay: 0.10s;
+    }
+
+    .nav-links a:nth-child(3) {
+        transition-delay: 0.15s;
+    }
+
+    .nav-links a:nth-child(4) {
+        transition-delay: 0.20s;
+    }
+
+    .nav-links a:nth-child(5) {
+        transition-delay: 0.25s;
+    }
+
+    .nav-links a::before {
         display: none;
-    }
-
-    @keyframes menuSlide {
-        from {
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
     }
 
     .hero {
@@ -858,21 +1102,20 @@ section {
     .contact-details {
         grid-template-columns: 1fr;
     }
-
 }
 
 /* =========================================
-   15. SMALL MOBILE
+   15. SMALL MOBILE DEVICES
 ========================================= */
 
 @media (max-width: 520px) {
 
     section {
-        padding: 55px 5%;
+        padding: 58px 5%;
     }
 
     .section-heading {
-        margin-bottom: 30px;
+        margin-bottom: 32px;
     }
 
     .section-heading h2,
@@ -963,7 +1206,13 @@ textarea:focus-visible {
     *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
 
 }
